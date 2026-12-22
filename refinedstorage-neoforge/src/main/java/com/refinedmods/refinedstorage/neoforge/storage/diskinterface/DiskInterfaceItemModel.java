@@ -20,6 +20,7 @@ import net.minecraft.client.resources.model.ModelBaker;
 import net.minecraft.client.resources.model.ResolvedModel;
 import net.minecraft.client.resources.model.cuboid.ItemTransform;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
+import net.minecraft.client.resources.model.geometry.ItemQuads;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.ItemOwner;
 import net.minecraft.world.item.DyeColor;
@@ -72,7 +73,7 @@ public class DiskInterfaceItemModel implements ItemModel {
         renderState.appendModelIdentityElement(this);
         final ItemStackRenderState.LayerRenderState layer = renderState.newLayer();
         modelRenderProperties.applyToLayer(layer, itemDisplayContext);
-        layer.prepareQuadList().addAll(baseQuads);
+        layer.setQuads(ItemQuads.split(baseQuads));
         final TypedEntityData<BlockEntityType<?>> customData = stack.get(DataComponents.BLOCK_ENTITY_DATA);
         if (customData == null) {
             return;
@@ -99,8 +100,9 @@ public class DiskInterfaceItemModel implements ItemModel {
         final ItemStackRenderState.LayerRenderState layer = renderState.newLayer();
         modelRenderProperties.applyToLayer(layer, itemDisplayContext);
         layer.setItemTransform(diskTransforms.get(itemDisplayContext).get(idx));
-        layer.prepareQuadList().addAll(diskQuads);
-        layer.prepareQuadList().addAll(ledQuads);
+        final List<BakedQuad> quads = new ArrayList<>(diskQuads);
+        quads.addAll(ledQuads);
+        layer.setQuads(ItemQuads.split(quads));
     }
 
     private static Matrix4f getOffsetTransform(final ItemTransform baseTransform) {
@@ -151,8 +153,9 @@ public class DiskInterfaceItemModel implements ItemModel {
             final ResolvedModel baseModel = baker.getModel(DiskInterfaceRenderingProperties.getActiveBaseModel(color));
             final List<BakedQuad> baseQuads = baseModel
                 .bakeTopGeometry(baseModel.getTopTextureSlots(), baker, BlockModelRotation.IDENTITY).getAll();
-            final List<BakedQuad> ledQuads = baker.getModel(DiskInterfaceRenderingProperties.INACTIVE_LED_MODEL)
-                .bakeTopGeometry(baseModel.getTopTextureSlots(), baker, BlockModelRotation.IDENTITY).getAll();
+            final ResolvedModel ledModel = baker.getModel(DiskInterfaceRenderingProperties.INACTIVE_LED_MODEL);
+            final List<BakedQuad> ledQuads = ledModel
+                .bakeTopGeometry(ledModel.getTopTextureSlots(), baker, BlockModelRotation.IDENTITY).getAll();
             final Map<Item, List<BakedQuad>> diskQuads = RefinedStorageClientApi.INSTANCE.getDiskModelsByItem()
                 .entrySet()
                 .stream()

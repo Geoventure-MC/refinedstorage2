@@ -5,6 +5,7 @@ import com.refinedmods.refinedstorage.common.support.AbstractBaseScreen;
 
 import java.util.Optional;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -20,7 +21,6 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
 
 import static com.refinedmods.refinedstorage.common.support.Sprites.ICON_SIZE;
 import static com.refinedmods.refinedstorage.common.util.IdentifierUtil.createTranslation;
@@ -283,7 +283,7 @@ public abstract class AbstractAmountScreen<T extends AbstractContainerMenu, N ex
             return true;
         }
         if (amountField != null
-            && (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER)
+            && (key == InputConstants.KEY_RETURN || key == InputConstants.KEY_NUMPADENTER)
             && amountField.isFocused()) {
             tryConfirmAndCloseToParent();
             return true;
@@ -295,7 +295,7 @@ public abstract class AbstractAmountScreen<T extends AbstractContainerMenu, N ex
     }
 
     protected final boolean tryClose(final int key) {
-        if (key == GLFW.GLFW_KEY_ESCAPE) {
+        if (key == InputConstants.KEY_ESCAPE) {
             close();
             return true;
         }
@@ -324,7 +324,7 @@ public abstract class AbstractAmountScreen<T extends AbstractContainerMenu, N ex
 
     private boolean tryCloseToParent() {
         if (parent != null) {
-            Minecraft.getInstance().setScreen(parent);
+            Minecraft.getInstance().gui.setScreen(parent);
             return true;
         }
         return false;

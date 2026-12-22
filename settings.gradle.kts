@@ -1,6 +1,14 @@
 dependencyResolutionManagement {
     repositories {
         maven {
+            // Refined Architect porte en 26.3, publie en local par ../refinedarchitect
+            name = "Refined Architect local"
+            url = uri("../refinedarchitect/depot")
+            content {
+                includeGroupAndSubgroups("com.refinedmods.refinedarchitect")
+            }
+        }
+        maven {
             name = "Refined Architect"
             url = uri("https://maven.creeperhost.net")
             content {
@@ -20,6 +28,14 @@ pluginManagement {
     repositories {
         mavenCentral()
         gradlePluginPortal()
+        maven {
+            // Refined Architect porte en 26.3, publie en local par ../refinedarchitect
+            name = "Refined Architect local"
+            url = uri("../refinedarchitect/depot")
+            content {
+                includeGroupAndSubgroups("com.refinedmods.refinedarchitect")
+            }
+        }
         maven {
             name = "Refined Architect"
             url = uri("https://maven.creeperhost.net")
