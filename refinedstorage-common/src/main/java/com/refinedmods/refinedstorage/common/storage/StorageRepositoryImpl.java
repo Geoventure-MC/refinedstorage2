@@ -31,6 +31,7 @@ public class StorageRepositoryImpl extends SavedData implements StorageRepositor
     );
 
     private final Map<UUID, SerializableStorage> entries;
+    private boolean legacyStoragesChecked;
 
     public StorageRepositoryImpl() {
         this(new HashMap<>());
@@ -54,6 +55,15 @@ public class StorageRepositoryImpl extends SavedData implements StorageRepositor
                 Map.Entry::getKey,
                 entry -> entry.getValue().toContents()
             )));
+    }
+
+    /**
+     * @return true, only the first time that it is called since the repository was loaded
+     */
+    public boolean shouldImportLegacyStorages() {
+        final boolean result = !legacyStoragesChecked;
+        legacyStoragesChecked = true;
+        return result;
     }
 
     @Override

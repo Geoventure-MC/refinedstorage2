@@ -61,6 +61,10 @@ public class BlockDropsProvider extends BlockLootSubProvider {
         drop(Blocks.INSTANCE.getDiskDrive());
         drop(Blocks.INSTANCE.getStorageMonitor());
         add(Blocks.INSTANCE.getMachineCasing(), createSingleItemTable(Blocks.INSTANCE.getMachineCasing()));
+        add(
+            Blocks.INSTANCE.getQuartzEnrichedIronBlock(),
+            createSingleItemTable(Blocks.INSTANCE.getQuartzEnrichedIronBlock())
+        );
         for (final ItemStorageVariant variant : ItemStorageVariant.values()) {
             dropStorageBlock(Blocks.INSTANCE.getItemStorageBlock(variant));
         }
@@ -113,6 +117,7 @@ public class BlockDropsProvider extends BlockLootSubProvider {
         blocks.add(Blocks.INSTANCE.getDiskDrive());
         blocks.add(Blocks.INSTANCE.getStorageMonitor());
         blocks.add(Blocks.INSTANCE.getMachineCasing());
+        blocks.add(Blocks.INSTANCE.getQuartzEnrichedIronBlock());
         blocks.add(Blocks.INSTANCE.getPortableGrid());
         blocks.add(Blocks.INSTANCE.getCreativePortableGrid());
         for (final ItemStorageVariant variant : ItemStorageVariant.values()) {

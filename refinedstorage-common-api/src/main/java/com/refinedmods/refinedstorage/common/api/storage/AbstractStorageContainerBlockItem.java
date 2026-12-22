@@ -59,8 +59,8 @@ public abstract class AbstractStorageContainerBlockItem extends BlockItem {
         );
     }
 
-    // BlockItem#updateCustomBlockEntityTag is static since 26.3. The storage has to be transferred before the item stack
-    // is consumed, otherwise the storage reference on the item stack is already gone.
+    // BlockItem#updateCustomBlockEntityTag is static since 26.3. The storage has to be transferred before the item
+    // stack is consumed, otherwise the storage reference on the item stack is already gone.
     @Override
     protected boolean placeBlock(final BlockPlaceContext context, final BlockState placementState) {
         final boolean placed = super.placeBlock(context, placementState);

@@ -23,6 +23,7 @@ import com.refinedmods.refinedstorage.common.content.MenuTypeFactory;
 import com.refinedmods.refinedstorage.common.content.RegistryCallback;
 import com.refinedmods.refinedstorage.common.controller.ControllerBlockItem;
 import com.refinedmods.refinedstorage.common.grid.WirelessGridItem;
+import com.refinedmods.refinedstorage.common.legacy.LegacyIds;
 import com.refinedmods.refinedstorage.common.security.FallbackSecurityCardItem;
 import com.refinedmods.refinedstorage.common.security.SecurityCardItem;
 import com.refinedmods.refinedstorage.common.storage.FluidStorageVariant;
@@ -378,6 +379,7 @@ public class ModInitializer extends AbstractModInitializer {
 
     private void registerBlocks(final IEventBus eventBus) {
         registerBlocks(new ForgeRegistryCallback<>(blockRegistry), BLOCK_ENTITY_PROVIDERS);
+        LegacyIds.getBlocks().forEach(blockRegistry::addAlias);
         blockRegistry.register(eventBus);
     }
 
@@ -386,6 +388,7 @@ public class ModInitializer extends AbstractModInitializer {
         registerItems(callback);
         Items.INSTANCE.setDebugStick(callback.register(ContentIds.DEBUG_STICK, DebugStickItem::new));
         registerCustomItems(callback);
+        LegacyIds.getItems().forEach(itemRegistry::addAlias);
         itemRegistry.register(eventBus);
     }
 
@@ -495,6 +498,7 @@ public class ModInitializer extends AbstractModInitializer {
             },
             BLOCK_ENTITY_PROVIDERS
         );
+        LegacyIds.getBlockEntities().forEach(blockEntityTypeRegistry::addAlias);
         blockEntityTypeRegistry.register(eventBus);
     }
 

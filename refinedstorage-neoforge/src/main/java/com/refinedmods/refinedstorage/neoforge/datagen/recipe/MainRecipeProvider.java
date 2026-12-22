@@ -60,6 +60,7 @@ public class MainRecipeProvider extends RecipeProvider {
         storageUpgrades();
         machineCasing();
         quartzEnrichedIron();
+        quartzEnrichedIronBlock();
         quartzEnrichedCopper();
         processorBinding();
         rawProcessors();
@@ -357,6 +358,20 @@ public class MainRecipeProvider extends RecipeProvider {
             .define('S', Tags.Items.STONES)
             .unlockedBy("has_quartz_enriched_iron", has(Items.INSTANCE.getQuartzEnrichedIron()))
             .save(output);
+    }
+
+    private void quartzEnrichedIronBlock() {
+        ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, Blocks.INSTANCE.getQuartzEnrichedIronBlock())
+            .pattern("EEE")
+            .pattern("EEE")
+            .pattern("EEE")
+            .define('E', Items.INSTANCE.getQuartzEnrichedIron())
+            .unlockedBy("has_quartz_enriched_iron", has(Items.INSTANCE.getQuartzEnrichedIron()))
+            .save(output);
+        ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, Items.INSTANCE.getQuartzEnrichedIron(), 9)
+            .requires(Blocks.INSTANCE.getQuartzEnrichedIronBlock())
+            .unlockedBy("has_quartz_enriched_iron_block", has(Blocks.INSTANCE.getQuartzEnrichedIronBlock()))
+            .save(output, MOD_ID + ":quartz_enriched_iron_from_block");
     }
 
     private void quartzEnrichedIron() {

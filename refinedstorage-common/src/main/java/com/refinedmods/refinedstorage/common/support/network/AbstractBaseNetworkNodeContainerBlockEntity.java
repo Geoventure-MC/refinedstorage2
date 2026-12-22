@@ -9,6 +9,7 @@ import com.refinedmods.refinedstorage.common.api.configurationcard.Configuration
 import com.refinedmods.refinedstorage.common.api.support.network.AbstractNetworkNodeContainerBlockEntity;
 import com.refinedmods.refinedstorage.common.api.support.network.InWorldNetworkNodeContainer;
 import com.refinedmods.refinedstorage.common.api.support.network.item.NetworkItemTargetBlockEntity;
+import com.refinedmods.refinedstorage.common.legacy.LegacyNodes;
 import com.refinedmods.refinedstorage.common.support.PlayerAwareBlockEntity;
 import com.refinedmods.refinedstorage.common.support.RedstoneMode;
 import com.refinedmods.refinedstorage.common.support.RedstoneModeSettings;
@@ -65,6 +66,7 @@ public abstract class AbstractBaseNetworkNodeContainerBlockEntity<T extends Abst
     private UUID placedByPlayerId;
     private RedstoneMode redstoneMode = RedstoneMode.IGNORE;
     private int debugNetworkId = -1;
+    private boolean legacy;
 
     protected AbstractBaseNetworkNodeContainerBlockEntity(final BlockEntityType<?> type,
                                                           final BlockPos pos,
@@ -158,6 +160,10 @@ public abstract class AbstractBaseNetworkNodeContainerBlockEntity<T extends Abst
 
     @Override
     public void setLevel(final Level level) {
+        if (legacy && level instanceof ServerLevel serverLevel) {
+            LegacyNodes.convert(serverLevel, this);
+            legacy = false;
+        }
         super.setLevel(level);
         if (level instanceof ServerLevel serverLevel) {
             initialize(serverLevel);
@@ -185,6 +191,7 @@ public abstract class AbstractBaseNetworkNodeContainerBlockEntity<T extends Abst
     @Override
     public void saveAdditional(final ValueOutput output) {
         super.saveAdditional(output);
+        output.putBoolean(LegacyNodes.TAG_MARKER, true);
         if (placedByPlayerId != null) {
             output.store(TAG_PLACED_BY_PLAYER_ID, UUIDUtil.CODEC, placedByPlayerId);
         }
@@ -194,6 +201,8 @@ public abstract class AbstractBaseNetworkNodeContainerBlockEntity<T extends Abst
     @Override
     public void loadAdditional(final ValueInput input) {
         super.loadAdditional(input);
+        // Only when loaded from disk, new block entities already have a level at this point.
+        legacy = level == null && !input.getBooleanOr(LegacyNodes.TAG_MARKER, false);
         input.read(TAG_PLACED_BY_PLAYER_ID, UUIDUtil.CODEC).ifPresent(this::setPlacedBy);
         input.getInt(TAG_DEBUG_NETWORK_ID).ifPresent(id -> {
             debugNetworkId = id;

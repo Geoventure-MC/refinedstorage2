@@ -8,6 +8,7 @@ import com.refinedmods.refinedstorage.common.detector.DetectorTest;
 import com.refinedmods.refinedstorage.common.exporter.ExporterTest;
 import com.refinedmods.refinedstorage.common.iface.InterfaceTest;
 import com.refinedmods.refinedstorage.common.importer.ImporterTest;
+import com.refinedmods.refinedstorage.common.legacy.LegacyItemsTest;
 import com.refinedmods.refinedstorage.common.networking.CableLikePartsConnectionTest;
 import com.refinedmods.refinedstorage.common.networking.FullBlocksConnectionTest;
 import com.refinedmods.refinedstorage.common.networking.NetworkTransmitterReceiverTest;
@@ -53,6 +54,7 @@ public class RegisterTests {
         ExporterTest.class,
         InterfaceTest.class,
         ImporterTest.class,
+        LegacyItemsTest.class,
         NetworkTransmitterReceiverTest.class,
         CableLikePartsConnectionTest.class,
         FullBlocksConnectionTest.class,

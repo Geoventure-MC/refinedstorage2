@@ -53,6 +53,7 @@ public final class CreativeModeTabItems {
             Blocks.INSTANCE.getFluidStorageBlock(variant)
         ));
         itemConsumer.accept(Blocks.INSTANCE.getMachineCasing());
+        itemConsumer.accept(Blocks.INSTANCE.getQuartzEnrichedIronBlock());
         itemConsumer.accept(Blocks.INSTANCE.getStorageMonitor());
         appendDefaultBlockColor(consumer, Blocks.INSTANCE.getNetworkTransmitter());
         appendDefaultBlockColor(consumer, Blocks.INSTANCE.getNetworkReceiver());

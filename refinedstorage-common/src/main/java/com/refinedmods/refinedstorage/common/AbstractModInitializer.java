@@ -309,6 +309,8 @@ public abstract class AbstractModInitializer {
         ));
         Blocks.INSTANCE.setMachineCasing(callback.register(ContentIds.MACHINE_CASING,
             () -> new SimpleStoneBlock(ContentIds.MACHINE_CASING)));
+        Blocks.INSTANCE.setQuartzEnrichedIronBlock(callback.register(ContentIds.QUARTZ_ENRICHED_IRON_BLOCK,
+            () -> new SimpleStoneBlock(ContentIds.QUARTZ_ENRICHED_IRON_BLOCK)));
         for (final ItemStorageVariant variant : ItemStorageVariant.values()) {
             Blocks.INSTANCE.setItemStorageBlock(variant, callback.register(
                 ContentIds.forItemStorageBlock(variant),
@@ -402,6 +404,10 @@ public abstract class AbstractModInitializer {
             () -> new SimpleItem(ContentIds.STORAGE_HOUSING)));
         callback.register(ContentIds.MACHINE_CASING, () -> new BaseBlockItem(ContentIds.MACHINE_CASING,
             Blocks.INSTANCE.getMachineCasing()));
+        callback.register(ContentIds.QUARTZ_ENRICHED_IRON_BLOCK, () -> new BaseBlockItem(
+            ContentIds.QUARTZ_ENRICHED_IRON_BLOCK,
+            Blocks.INSTANCE.getQuartzEnrichedIronBlock()
+        ));
         callback.register(ContentIds.STORAGE_MONITOR, () -> Blocks.INSTANCE.getStorageMonitor().createBlockItem());
         callback.register(ContentIds.INTERFACE, () -> Blocks.INSTANCE.getInterface().createBlockItem());
         Items.INSTANCE.setConstructionCore(callback.register(ContentIds.CONSTRUCTION_CORE,

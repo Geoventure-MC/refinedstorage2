@@ -171,6 +171,8 @@ public final class Blocks {
     private Supplier<DiskDriveBlock> diskDrive;
     @Nullable
     private Supplier<SimpleStoneBlock> machineCasing;
+    @Nullable
+    private Supplier<SimpleStoneBlock> quartzEnrichedIronBlock;
     private final Map<ItemStorageVariant, Supplier<Block>> itemStorageBlocks = new EnumMap<>(ItemStorageVariant.class);
     private final Map<FluidStorageVariant, Supplier<Block>> fluidStorageBlocks =
         new EnumMap<>(FluidStorageVariant.class);
@@ -208,6 +210,14 @@ public final class Blocks {
 
     public SimpleStoneBlock getMachineCasing() {
         return requireNonNull(machineCasing).get();
+    }
+
+    public SimpleStoneBlock getQuartzEnrichedIronBlock() {
+        return requireNonNull(quartzEnrichedIronBlock).get();
+    }
+
+    public void setQuartzEnrichedIronBlock(final Supplier<SimpleStoneBlock> supplier) {
+        this.quartzEnrichedIronBlock = supplier;
     }
 
     public BlockColorMap<GridBlock, BaseBlockItem> getGrid() {

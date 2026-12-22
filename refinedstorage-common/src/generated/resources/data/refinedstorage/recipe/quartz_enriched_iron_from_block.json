@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "refinedstorage:quartz_enriched_iron_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "refinedstorage:quartz_enriched_iron"
+  }
+}

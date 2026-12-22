@@ -267,6 +267,9 @@ public class ModelProviders extends ModelProvider {
         registerSecurityManagers(blockModels, itemModels);
         registerRelays(blockModels, itemModels);
         registerMachineCasing(itemModels, blockModels);
+        blockModels.createTrivialCube(Blocks.INSTANCE.getQuartzEnrichedIronBlock());
+        itemModels.itemModelOutput.accept(Blocks.INSTANCE.getQuartzEnrichedIronBlock().asItem(),
+            ItemModelUtils.plainModel(createIdentifier("block/quartz_enriched_iron_block")));
         registerInterface(itemModels, blockModels);
         registerStorageBlocks(itemModels, blockModels);
         registerStorageMonitor(itemModels, blockModels);

@@ -12,6 +12,7 @@ import com.refinedmods.refinedstorage.common.content.ContentNames;
 import com.refinedmods.refinedstorage.common.grid.AbstractGridContainerMenu;
 import com.refinedmods.refinedstorage.common.grid.GridData;
 import com.refinedmods.refinedstorage.common.grid.PortableGridData;
+import com.refinedmods.refinedstorage.common.legacy.LegacyNodes;
 import com.refinedmods.refinedstorage.common.storage.Disk;
 import com.refinedmods.refinedstorage.common.storage.DiskInventory;
 import com.refinedmods.refinedstorage.common.storage.DiskStateChangeListener;
@@ -42,6 +43,7 @@ import net.minecraft.network.codec.StreamEncoder;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -69,6 +71,8 @@ public abstract class AbstractPortableGridBlockEntity extends BlockEntity
     protected Disk disk;
     @Nullable
     private Component customName;
+    @Nullable
+    private CompoundTag legacyData;
 
     private final DiskInventory diskInventory;
     private final DiskStateChangeListener diskStateListener = new DiskStateChangeListener(this);
@@ -149,6 +153,11 @@ public abstract class AbstractPortableGridBlockEntity extends BlockEntity
 
     @Override
     public void setLevel(final Level level) {
+        final CompoundTag data = legacyData;
+        if (data != null && level instanceof ServerLevel serverLevel) {
+            LegacyNodes.convertPortableGrid(serverLevel, this, data);
+            legacyData = null;
+        }
         super.setLevel(level);
         if (!level.isClientSide()) {
             initialize(level);
@@ -162,6 +171,7 @@ public abstract class AbstractPortableGridBlockEntity extends BlockEntity
 
     @Override
     protected void loadAdditional(final ValueInput input) {
+        legacyData = level == null ? LegacyNodes.readPortableGrid(input) : null;
         fromClientTag(input);
         readDiskInventory(input, diskInventory);
         ItemBlockEnergyStorage.read(energyStorage, input);
@@ -200,6 +210,7 @@ public abstract class AbstractPortableGridBlockEntity extends BlockEntity
     @Override
     protected void saveAdditional(final ValueOutput output) {
         super.saveAdditional(output);
+        output.putBoolean(LegacyNodes.TAG_MARKER, true);
         storeDiskInventory(output, diskInventory);
         ItemBlockEnergyStorage.store(output, energyStorage.getStored());
         writeConfiguration(output);

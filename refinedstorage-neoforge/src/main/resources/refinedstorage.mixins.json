@@ -4,7 +4,9 @@
   "package": "com.refinedmods.refinedstorage.neoforge.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
-    "AbstractContainerMenuMixin"
+    "AbstractContainerMenuMixin",
+    "AbstractItemStackComponentizationFixMixin",
+    "AbstractItemStackDataConverterMixin"
   ],
   "client": [
     "AbstractGuiGraphicsExtractorMixin"

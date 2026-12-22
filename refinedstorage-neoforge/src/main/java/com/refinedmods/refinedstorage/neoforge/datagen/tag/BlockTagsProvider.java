@@ -35,6 +35,7 @@ public class BlockTagsProvider extends TagsProvider<Block> {
         markAsMineable(Blocks.INSTANCE.getCable());
         markAsMineable(Blocks.INSTANCE.getDiskDrive());
         markAsMineable(Blocks.INSTANCE.getMachineCasing());
+        markAsMineable(Blocks.INSTANCE.getQuartzEnrichedIronBlock());
         markAsMineable(Blocks.INSTANCE.getGrid());
         markAsMineable(Blocks.INSTANCE.getCraftingGrid());
         markAsMineable(Blocks.INSTANCE.getPatternGrid());

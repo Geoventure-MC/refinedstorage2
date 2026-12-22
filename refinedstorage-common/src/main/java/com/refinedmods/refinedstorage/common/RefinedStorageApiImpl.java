@@ -57,6 +57,7 @@ import com.refinedmods.refinedstorage.common.grid.strategy.CompositeGridExtracti
 import com.refinedmods.refinedstorage.common.grid.strategy.CompositeGridInsertionStrategy;
 import com.refinedmods.refinedstorage.common.grid.strategy.CompositeGridScrollingStrategy;
 import com.refinedmods.refinedstorage.common.grid.view.GridResourceRepositoryMapper;
+import com.refinedmods.refinedstorage.common.legacy.LegacyStorages;
 import com.refinedmods.refinedstorage.common.networking.CompositeWirelessTransmitterRangeModifier;
 import com.refinedmods.refinedstorage.common.storage.ClientStorageRepository;
 import com.refinedmods.refinedstorage.common.storage.StorageContainerItemHelperImpl;
@@ -203,7 +204,12 @@ public class RefinedStorageApiImpl implements RefinedStorageApi {
     @Override
     public StorageRepository getStorageRepository(final Level level) {
         final ServerLevel serverLevel = requireNonNull(level.getServer().getLevel(Level.OVERWORLD));
-        return serverLevel.getDataStorage().computeIfAbsent(StorageRepositoryImpl.TYPE);
+        final StorageRepositoryImpl repository = serverLevel.getDataStorage()
+            .computeIfAbsent(StorageRepositoryImpl.TYPE);
+        if (repository.shouldImportLegacyStorages()) {
+            LegacyStorages.importStorages(serverLevel, repository);
+        }
+        return repository;
     }
 
     @Override

@@ -302,7 +302,10 @@ public abstract class AbstractBaseScreen<T extends AbstractContainerMenu> extend
             && canInteractWithResourceSlot(resourceSlot, event.x(), event.y())) {
             if (!tryOpenResourceAmountScreen(resourceSlot)
                 && getMenu() instanceof AbstractResourceContainerMenu resourceMenu) {
-                resourceMenu.sendResourceSlotChange(hoveredSlot.index, event.button() == InputConstants.MOUSE_BUTTON_RIGHT);
+                resourceMenu.sendResourceSlotChange(
+                    hoveredSlot.index,
+                    event.button() == InputConstants.MOUSE_BUTTON_RIGHT
+                );
             }
             return true;
         }
